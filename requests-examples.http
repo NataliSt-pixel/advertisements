@@ -1,0 +1,55 @@
+GET http://127.0.0.1:8000/api/advertisements/
+
+GET http://127.0.0.1:8000/api/advertisements/?status=OPEN
+
+GET http://127.0.0.1:8000/api/advertisements/?created_at_after=2024-01-01
+
+POST http://127.0.0.1:8000/api-token-auth/
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "testpassword"
+}
+
+POST http://127.0.0.1:8000/api/advertisements/
+Content-Type: application/json
+Authorization: Token ваш_токен_здесь
+
+{
+    "title": "Продам ноутбук",
+    "description": "Отличный ноутбук в идеальном состоянии",
+    "status": "OPEN"
+}
+
+# HTTP/1.1 201 Created
+# {
+#     "id": 1,
+#     "title": "Продам ноутбук",
+#     "description": "Отличный ноутбук в идеальном состоянии",
+#     "status": "OPEN",
+#     "creator": {
+#         "id": 1,
+#         "username": "testuser"
+#     },
+#     "created_at": "2024-01-15T10:30:00Z",
+#     "updated_at": "2024-01-15T10:30:00Z"
+# }
+
+# HTTP/1.1 401 Unauthorized
+# {
+#     "detail": "Invalid token."
+# }
+
+PUT http://127.0.0.1:8000/api/advertisements/1/
+Content-Type: application/json
+Authorization: Token ваш_токен_здесь
+
+{
+    "title": "Продам ноутбук - цена снижена",
+    "description": "Отличный ноутбук, срочная продажа",
+    "status": "OPEN"
+}
+
+DELETE http://127.0.0.1:8000/api/advertisements/1/
+Authorization: Token ваш_токен_здесь
